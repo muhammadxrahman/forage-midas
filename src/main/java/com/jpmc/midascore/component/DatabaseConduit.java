@@ -16,4 +16,15 @@ public class DatabaseConduit {
         userRepository.save(userRecord);
     }
 
+    public UserRecord queryUser(Long userId) {
+        return userRepository.findById(userId).orElse(null);
+    }
+
+    public float queryBalance(Long userId) {
+        UserRecord user = queryUser(userId);
+        if (user == null) {
+            return 0;
+        }
+        return user.getBalance();
+    }
 }
